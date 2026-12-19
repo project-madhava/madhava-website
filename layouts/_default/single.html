@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article class="section">
+  <div class="wrap narrow">
+    <p class="eyebrow">{{ with .Params.level }}{{ . }}{{ else }}{{ with .Params.role }}{{ . }}{{ else }}{{ with .Params.kind }}{{ . }}{{ else }}{{ .Section | title }}{{ end }}{{ end }}{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+    {{ with .Params.photo }}<img class="portrait" src="{{ . | relURL }}" alt="{{ $.Title }}">{{ end }}
+    <div class="prose">
+      {{ .Content }}
+    </div>
+    <p class="back-links">
+      {{ with .Params.courseURL }}<a class="button" href="{{ . }}">Open the course</a>{{ end }}
+      {{ with .Params.externalURL }}<a class="button" href="{{ . }}">Open the link</a>{{ end }}
+      {{ with .Params.linkedin }}<a class="button" href="{{ . }}">LinkedIn</a>{{ end }}
+      <a href="{{ .CurrentSection.RelPermalink }}">Back to {{ .CurrentSection.Title }}</a>
+    </p>
+  </div>
+</article>
+{{ end }}

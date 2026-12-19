@@ -1,0 +1,25 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ "/" | relURL }}">
+      <span class="brand-mark">M</span>
+      <span class="brand-text">
+        <strong>Project Madhava</strong>
+        <small>IIT Gandhinagar</small>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav">
+      {{ range .Site.Menus.main }}
+        <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+      {{ end }}
+    </nav>
+  </div>
+</header>
+{{ with .Site.Params.news }}
+  <div class="news-bar">
+    <div class="wrap">
+      <span>News</span>
+      <a href="{{ $.Site.Params.newsURL }}">{{ . }}</a>
+    </div>
+  </div>
+{{ end }}

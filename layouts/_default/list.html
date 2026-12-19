@@ -1,0 +1,40 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Project Madhava</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    {{ if eq .Section "people" }}
+      <div class="people-grid">
+        {{ range .Pages }}
+          <article class="person">
+            {{ $person := . }}
+            {{ with .Params.photo }}
+              <img src="{{ . | relURL }}" alt="{{ $person.Title }}">
+            {{ else }}
+              <div class="person-fallback">{{ substr $person.Title 0 1 }}</div>
+            {{ end }}
+            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+            <p>{{ .Params.role }}</p>
+            {{ with .Params.linkedin }}<a href="{{ . }}">LinkedIn</a>{{ end }}
+          </article>
+        {{ end }}
+      </div>
+    {{ else }}
+      <div class="card-grid">
+        {{ range .Pages }}
+          <article class="card">
+            <p class="eyebrow">{{ with .Params.level }}{{ . }}{{ else }}{{ with .Params.status }}{{ . }}{{ else }}{{ with .Params.kind }}{{ . }}{{ else }}{{ .Date.Format "2 Jan 2006" }}{{ end }}{{ end }}{{ end }}</p>
+            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+            <p>{{ .Params.summary }}</p>
+          </article>
+        {{ end }}
+      </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

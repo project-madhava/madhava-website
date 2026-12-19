@@ -1,0 +1,34 @@
+baseURL = "https://www.madhava.org.in/"
+languageCode = "en-us"
+title = "Project Madhava"
+disableKinds = ["taxonomy", "taxonomyTerm", "RSS"]
+
+[params]
+  description = "Project Madhava builds hands-on computer systems teaching for schools and colleges, and designs RISC-V microcontrollers with open-source tools."
+  tagline = "Hands-on teaching, from the first circuit to a working microcontroller."
+  institute = "Center for Creative Learning, IIT Gandhinagar"
+  email = "manu.awasthi@iitgn.ac.in"
+  news = "Introduction to Digital Electronics is running this semester."
+  newsURL = "https://courses.madhava.org.in/digital-electronics-course/"
+
+[menu]
+  [[menu.main]]
+    name = "Education"
+    url = "/education/"
+    weight = 10
+  [[menu.main]]
+    name = "Projects"
+    url = "/projects/"
+    weight = 20
+  [[menu.main]]
+    name = "Activities"
+    url = "/activities/"
+    weight = 30
+  [[menu.main]]
+    name = "People"
+    url = "/people/"
+    weight = 40
+  [[menu.main]]
+    name = "Reading"
+    url = "/reading/"
+    weight = 50

@@ -1,0 +1,31 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <strong>Project Madhava</strong>
+      <p>{{ .Site.Params.institute }}</p>
+    </div>
+    <div>
+      <strong>Visit</strong>
+      <p><a href="{{ "/education/" | relURL }}">Education</a><br>
+         <a href="{{ "/projects/" | relURL }}">Chip projects</a><br>
+         <a href="https://courses.madhava.org.in/">Courses</a></p>
+    </div>
+    <div>
+      <strong>Contact</strong>
+      <p><a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></p>
+    </div>
+  </div>
+  <div class="wrap credits">
+    <p>Photographs: hands on a breadboard by Chengxin Zhao, and the lit circuit by Bmonster Lab, both from Pexels.</p>
+  </div>
+</footer>
+<script>
+  const toggle = document.querySelector(".nav-toggle");
+  const nav = document.querySelector(".site-nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+</script>
