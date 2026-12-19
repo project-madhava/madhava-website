@@ -1,7 +1,7 @@
 ---
 title: "IIT Gandhinagar’s classroom hardware kits"
 date: 2026-02-18
-kind: "Article"
+readingKind: "Article"
 summary: "India Today on the kits that let students build clocks, calculators, and other working systems."
 externalURL: "https://www.indiatoday.in/education-today/featurephilia/story/iit-gandhinagars-self-reliant-india-story-begins-in-classrooms-2869886-2026-02-18"
 ---

@@ -110,7 +110,7 @@
       <ul class="plain-list">
         {{ range first 4 (.Site.GetPage "section" "reading").Pages }}
           <li>
-            <span class="eyebrow">{{ .Params.kind }}</span>
+            <span class="eyebrow">{{ .Params.readingKind }}</span>
             <a href="{{ .RelPermalink }}">{{ .Title }}</a>
             <p>{{ .Params.summary }}</p>
           </li>

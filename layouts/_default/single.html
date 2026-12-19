@@ -1,7 +1,7 @@
 {{ define "main" }}
 <article class="section">
   <div class="wrap narrow">
-    <p class="eyebrow">{{ with .Params.level }}{{ . }}{{ else }}{{ with .Params.role }}{{ . }}{{ else }}{{ with .Params.kind }}{{ . }}{{ else }}{{ .Section | title }}{{ end }}{{ end }}{{ end }}</p>
+    <p class="eyebrow">{{ with .Params.level }}{{ . }}{{ else }}{{ with .Params.role }}{{ . }}{{ else }}{{ with .Params.readingKind }}{{ . }}{{ else }}{{ .Section | title }}{{ end }}{{ end }}{{ end }}</p>
     <h1>{{ .Title }}</h1>
     {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
     {{ with .Params.photo }}<img class="portrait" src="{{ . | relURL }}" alt="{{ $.Title }}">{{ end }}

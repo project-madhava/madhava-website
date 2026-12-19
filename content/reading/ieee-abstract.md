@@ -1,7 +1,7 @@
 ---
 title: "Project Madhava: Building Computer Systems Capacity in India"
 date: 2026-01-29
-kind: "Talk"
+readingKind: "Talk"
 summary: "The IEEE talk abstract, covering the pedagogy goal and the microcontroller goal."
 externalURL: "https://events.vtools.ieee.org/m/535012"
 ---
