@@ -8,7 +8,7 @@ disableKinds = ["taxonomy", "taxonomyTerm", "RSS"]
   tagline = "Hands-on teaching, from the first circuit to a working microcontroller."
   institute = "Hands-on teaching and open-source chip design"
   email = "manu.awasthi@iitgn.ac.in"
-  news = "Introduction to Digital Electronics is running this semester."
+  news = "Digital Systems finished running this semester."
   newsURL = "https://courses.madhava.org.in/digital-electronics-course/"
 
 [menu]

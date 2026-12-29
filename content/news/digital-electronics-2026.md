@@ -10,4 +10,4 @@ aliases:
   - /activities/digital-electronics-2026/
 ---
 
-Introduction to Digital Electronics is running in Monsoon / Fall 2026. Course pages, instructor notes, and student work live on the course site.
+Introduction to Digital Electronics ran in Monsoon / Fall 2026. Course pages, instructor notes, and student work live on the course site.

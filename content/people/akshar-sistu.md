@@ -1,8 +1,9 @@
 ---
 title: "Akshar Sistu"
 weight: 40
-role: "Course developer and chip design"
+role: "Hardware pedagogy and chip design"
 photo: "/images/akshar-sistu.jpg"
+linkedin: "https://www.linkedin.com/in/akshar-sistu-b7a5ba222/"
 summary: "Works on the course material and on microcontroller and accelerator design collaborations."
 ---
 
