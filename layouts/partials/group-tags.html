@@ -1,0 +1,9 @@
+{{ $projects := site.GetPage "/projects" }}
+{{ $member := .Params.groups }}
+{{ with $member }}
+  <ul class="tags">
+    {{ range $projects.Params.groups }}
+      {{ if in $member .id }}<li><a href="{{ $projects.RelPermalink }}#{{ .id }}">{{ .name }}</a></li>{{ end }}
+    {{ end }}
+  </ul>
+{{ end }}

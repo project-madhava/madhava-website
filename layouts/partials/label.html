@@ -1,0 +1,7 @@
+<p class="eyebrow">
+  {{- if .Params.level }}{{ .Params.level }}
+  {{- else if .Params.role }}{{ .Params.role }}
+  {{- else if .Params.status }}{{ .Params.status }}
+  {{- else if .Params.newskind }}{{ .Params.newskind }} · {{ .Date.Format "2 Jan 2006" }}
+  {{- else }}{{ .Section | title }}{{ end -}}
+</p>

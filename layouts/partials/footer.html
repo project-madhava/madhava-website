@@ -7,7 +7,7 @@
     <div>
       <strong>Visit</strong>
       <p><a href="{{ "/education/" | relURL }}">Education</a><br>
-         <a href="{{ "/projects/" | relURL }}">Chip projects</a><br>
+         <a href="{{ "/projects/" | relURL }}">Projects</a><br>
          <a href="https://courses.madhava.org.in/">Courses</a></p>
     </div>
     <div>
@@ -16,16 +16,37 @@
     </div>
   </div>
   <div class="wrap credits">
-    <p>Photographs: hands on a breadboard by Chengxin Zhao, and the lit circuit by Bmonster Lab, both from Pexels.</p>
+    <p>Photograph: hands on a breadboard by Chengxin Zhao, from Pexels.</p>
   </div>
 </footer>
 <script>
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector(".site-nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+
+  function setOpen(button, target, open) {
+    target.classList.toggle("open", open);
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function closeMenus() {
+    setOpen(toggle, nav, false);
+    document.querySelectorAll(".nav-item").forEach((item) => {
+      setOpen(item.querySelector(".submenu-toggle"), item, false);
     });
   }
+
+  toggle.addEventListener("click", () => setOpen(toggle, nav, !nav.classList.contains("open")));
+  document.querySelectorAll(".nav-item").forEach((item) => {
+    const button = item.querySelector(".submenu-toggle");
+    button.addEventListener("click", () => setOpen(button, item, !item.classList.contains("open")));
+  });
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) closeMenus();
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".site-header")) closeMenus();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenus();
+  });
 </script>

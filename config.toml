@@ -6,7 +6,7 @@ disableKinds = ["taxonomy", "taxonomyTerm", "RSS"]
 [params]
   description = "Project Madhava builds hands-on computer systems teaching for schools and colleges, and designs RISC-V microcontrollers with open-source tools."
   tagline = "Hands-on teaching, from the first circuit to a working microcontroller."
-  institute = "Center for Creative Learning, IIT Gandhinagar"
+  institute = "Hands-on teaching and open-source chip design"
   email = "manu.awasthi@iitgn.ac.in"
   news = "Introduction to Digital Electronics is running this semester."
   newsURL = "https://courses.madhava.org.in/digital-electronics-course/"
@@ -21,14 +21,10 @@ disableKinds = ["taxonomy", "taxonomyTerm", "RSS"]
     url = "/projects/"
     weight = 20
   [[menu.main]]
-    name = "Activities"
-    url = "/activities/"
+    name = "News"
+    url = "/news/"
     weight = 30
   [[menu.main]]
     name = "People"
     url = "/people/"
     weight = 40
-  [[menu.main]]
-    name = "Reading"
-    url = "/reading/"
-    weight = 50

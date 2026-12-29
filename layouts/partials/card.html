@@ -1,0 +1,6 @@
+<article class="card">
+  {{ partial "label.html" . }}
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p>{{ .Params.summary }}</p>
+  {{ if gt (len (.Params.groups | default slice)) 1 }}{{ partial "group-tags.html" . }}{{ end }}
+</article>

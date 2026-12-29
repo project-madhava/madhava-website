@@ -3,6 +3,9 @@ title: "Introduction to Digital Electronics"
 date: 2026-08-01
 weight: 10
 level: "College"
+related:
+  - /education/computer-architecture
+  - /news/digital-electronics-2026
 summary: "A live CatSoop course where students learn digital logic by building and checking working circuits."
 courseURL: "https://courses.madhava.org.in/digital-electronics-course/"
 ---

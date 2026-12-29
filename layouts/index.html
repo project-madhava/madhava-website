@@ -2,12 +2,12 @@
 <section class="hero" style="background-image: url('{{ "/images/hero-breadboard.jpg" | relURL }}')">
   <div class="hero-copy">
     <div class="wrap">
-      <p class="eyebrow">Center for Creative Learning, IIT Gandhinagar</p>
+      <p class="eyebrow">Project Madhava</p>
       <h1>Learn to build computers.<br>Then learn to design them.</h1>
       <p class="lede">Project Madhava is a hands-on program for schools, colleges, and polytechnics, and a design effort for RISC-V microcontrollers made with open-source tools.</p>
       <div class="hero-actions">
         <a class="button" href="{{ "/education/" | relURL }}">See the teaching work</a>
-        <a class="button button-ghost" href="{{ "/projects/" | relURL }}">See the chip projects</a>
+        <a class="button button-ghost" href="{{ "/projects/" | relURL }}">See the projects</a>
       </div>
     </div>
   </div>
@@ -15,119 +15,59 @@
 
 <section class="section">
   <div class="wrap narrow">
-      <h2>Why this project exists</h2>
+    <h2>Why this project exists</h2>
     <p>Most students meet computers as users, and many engineers meet hardware only as theory. Few people get to wire a circuit, watch it work, and later follow that same idea into a processor and a chip. Project Madhava is building that path, starting in the classroom and continuing into silicon.</p>
   </div>
 </section>
 
 <section class="section section-tint">
   <div class="wrap">
-    <div class="section-intro">
-      <h2>Two tracks, one path</h2>
-      <p>Teaching and chip design sit side by side. Students learn by building systems, and the design team builds the microcontrollers those systems can later use.</p>
-    </div>
-    <div class="track-grid">
-      <article class="track">
-        <img src="{{ "/images/hero-breadboard.jpg" | relURL }}" alt="Hands wiring a circuit on a breadboard">
-        <div>
-          <p class="eyebrow">Education</p>
-          <h3>School and college pedagogy</h3>
-          <p>Learners build working digital devices, from logic on a breadboard to clocks, calculators, and small CPUs. The courses are written for school, polytechnic, and undergraduate classrooms.</p>
-          <a href="{{ "/education/" | relURL }}">Browse education</a>
-        </div>
-      </article>
-      <article class="track">
-        <img src="{{ "/images/circuit.jpg" | relURL }}" alt="A microcontroller board on a breadboard with a lit LED">
-        <div>
-          <p class="eyebrow">Chip design</p>
-          <h3>Open-source microcontrollers</h3>
-          <p>The design track builds RISC-V microcontrollers and the board-level systems around them, using open tools so the work can be studied, taught, and reused.</p>
-          <a href="{{ "/projects/" | relURL }}">Browse projects</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
     <div class="section-head">
-      <h2>Courses</h2>
+      <div class="section-intro">
+        <h2>Education</h2>
+        <p>Learners build working digital devices, from logic on a breadboard to clocks, calculators, and small CPUs. The courses are written for school, polytechnic, and undergraduate classrooms.</p>
+      </div>
       <a href="{{ "/education/" | relURL }}">All education</a>
     </div>
     <div class="card-grid">
-      {{ range first 3 (.Site.GetPage "section" "education").Pages }}
-        <article class="card">
-          <p class="eyebrow">{{ .Params.level }}</p>
-          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-          <p>{{ .Params.summary }}</p>
-        </article>
-      {{ end }}
+      {{ range first 3 (site.GetPage "/education").Pages }}{{ partial "card.html" . }}{{ end }}
     </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-intro">
+        <h2>Projects</h2>
+        <p>The design team builds RISC-V microcontrollers and the hardware around them, using open tools so the work can be studied, taught, and reused.</p>
+      </div>
+      <a href="{{ "/projects/" | relURL }}">All projects</a>
+    </div>
+    {{ partial "project-groups.html" (dict "limit" 3) }}
   </div>
 </section>
 
 <section class="section section-tint">
   <div class="wrap">
     <div class="section-head">
-      <h2>Chip projects</h2>
-      <a href="{{ "/projects/" | relURL }}">All projects</a>
+      <h2>News</h2>
+      <a href="{{ "/news/" | relURL }}">All news</a>
     </div>
     <div class="card-grid">
-      {{ range first 3 (.Site.GetPage "section" "projects").Pages }}
-        <article class="card">
-          <p class="eyebrow">{{ .Params.status }}</p>
-          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-          <p>{{ .Params.summary }}</p>
-        </article>
-      {{ end }}
+      {{ range first 3 (site.GetPage "/news").Pages }}{{ partial "card.html" . }}{{ end }}
     </div>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap split">
-    <div>
-      <div class="section-head">
-        <h2>Recent activities</h2>
-        <a href="{{ "/activities/" | relURL }}">All activities</a>
-      </div>
-      <ul class="plain-list">
-        {{ range first 4 (.Site.GetPage "section" "activities").Pages }}
-          <li>
-            <time>{{ .Date.Format "2 Jan 2006" }}</time>
-            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-            <p>{{ .Params.summary }}</p>
-          </li>
-        {{ end }}
-      </ul>
-    </div>
-    <div>
-      <div class="section-head">
-        <h2>Reading</h2>
-        <a href="{{ "/reading/" | relURL }}">All reading</a>
-      </div>
-      <ul class="plain-list">
-        {{ range first 4 (.Site.GetPage "section" "reading").Pages }}
-          <li>
-            <span class="eyebrow">{{ .Params.readingKind }}</span>
-            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-            <p>{{ .Params.summary }}</p>
-          </li>
-        {{ end }}
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section section-tint">
   <div class="wrap">
     <div class="section-head">
       <h2>People</h2>
       <a href="{{ "/people/" | relURL }}">Everyone</a>
     </div>
     <div class="people-grid">
-      {{ range first 4 (.Site.GetPage "section" "people").Pages }}
+      {{ range (site.GetPage "/people").Pages }}
         <article class="person">
           {{ $person := . }}
           {{ with .Params.photo }}

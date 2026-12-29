@@ -1,16 +1,54 @@
 {{ define "main" }}
 <article class="section">
-  <div class="wrap narrow">
-    <p class="eyebrow">{{ with .Params.level }}{{ . }}{{ else }}{{ with .Params.role }}{{ . }}{{ else }}{{ with .Params.readingKind }}{{ . }}{{ else }}{{ .Section | title }}{{ end }}{{ end }}{{ end }}</p>
+  <div class="wrap {{ if eq .Section "projects" }}project{{ else }}narrow{{ end }}">
+    {{ partial "label.html" . }}
     <h1>{{ .Title }}</h1>
+    {{ partial "group-tags.html" . }}
     {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
     {{ with .Params.photo }}<img class="portrait" src="{{ . | relURL }}" alt="{{ $.Title }}">{{ end }}
+    {{ with .Params.figure }}
+      <div class="design-media single">
+        <figure>
+          <img src="{{ . | relURL }}" alt="{{ $.Params.figureAlt }}">
+          {{ with $.Params.figureCaption }}<figcaption>{{ . }}</figcaption>{{ end }}
+        </figure>
+      </div>
+    {{ end }}
+    {{ if or .Params.diagram .Params.layoutImage }}
+      <div class="design-media {{ if not .Params.layoutImage }}single{{ end }}">
+        {{ with .Params.diagram }}
+          <figure>
+            <img src="{{ . | relURL }}" alt="{{ $.Params.diagramAlt }}">
+            <figcaption>Block diagram</figcaption>
+          </figure>
+        {{ end }}
+        {{ with .Params.layoutImage }}
+          <figure>
+            <img src="{{ . | relURL }}" alt="{{ $.Params.layoutAlt }}">
+            <figcaption>GDS2 layout</figcaption>
+          </figure>
+        {{ end }}
+      </div>
+    {{ end }}
     <div class="prose">
       {{ .Content }}
     </div>
+    {{ with .Params.related }}
+      <aside class="related">
+        <h2>Related</h2>
+        <ul>
+          {{ range . }}
+            {{ with site.GetPage . }}
+              <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span>{{ .Parent.Title }}</span></li>
+            {{ end }}
+          {{ end }}
+        </ul>
+      </aside>
+    {{ end }}
     <p class="back-links">
       {{ with .Params.courseURL }}<a class="button" href="{{ . }}">Open the course</a>{{ end }}
       {{ with .Params.externalURL }}<a class="button" href="{{ . }}">Open the link</a>{{ end }}
+      {{ with .Params.poster }}<a class="button" href="{{ . | relURL }}">Open the poster</a>{{ end }}
       {{ with .Params.linkedin }}<a class="button" href="{{ . }}">LinkedIn</a>{{ end }}
       <a href="{{ .CurrentSection.RelPermalink }}">Back to {{ .CurrentSection.Title }}</a>
     </p>

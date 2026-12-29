@@ -1,0 +1,15 @@
+{{/* Renders each project group. "limit" caps the cards shown per group. */}}
+{{ $projects := site.GetPage "/projects" }}
+{{ $limit := .limit | default 100 }}
+{{ range $projects.Params.groups }}
+  {{ $group := . }}
+  {{ with where $projects.Pages ".Params.groups" "intersect" (slice .id) }}
+    <div class="project-group" id="{{ $group.id }}">
+      <h3 class="group-title">{{ $group.name }}</h3>
+      <p class="group-summary">{{ $group.summary }}</p>
+      <div class="card-grid">
+        {{ range first $limit . }}{{ partial "card.html" . }}{{ end }}
+      </div>
+    </div>
+  {{ end }}
+{{ end }}

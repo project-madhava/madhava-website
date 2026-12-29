@@ -4,13 +4,29 @@
       <span class="brand-mark">M</span>
       <span class="brand-text">
         <strong>Project Madhava</strong>
-        <small>IIT Gandhinagar</small>
+        <small>Hands-on computers</small>
       </span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav">
       {{ range .Site.Menus.main }}
-        <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+        {{ $item := . }}
+        {{ $url := .URL | relURL }}
+        {{ with (site.GetPage .URL).Params.groups }}
+          <div class="nav-item">
+            <div class="nav-parent">
+              <a href="{{ $url }}">{{ $item.Name }}</a>
+              <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Show {{ $item.Name }} menu">▾</button>
+            </div>
+            <div class="submenu">
+              {{ range . }}
+                <a href="{{ $url }}#{{ .id }}">{{ .name }}</a>
+              {{ end }}
+            </div>
+          </div>
+        {{ else }}
+          <a href="{{ $url }}">{{ $item.Name }}</a>
+        {{ end }}
       {{ end }}
     </nav>
   </div>
