@@ -4,6 +4,7 @@ weight: 10
 role: "Project lead"
 photo: "/images/manu-awasthi.jpg"
 linkedin: "https://www.linkedin.com/in/manuawasthi"
+website: "https://manuawasthi.in/"
 summary: "Leads Project Madhava, across the teaching track and the microcontroller design track."
 ---
 
