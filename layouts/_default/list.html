@@ -44,6 +44,72 @@
           </article>
         {{ end }}
       </div>
+    {{ else if eq .Section "news" }}
+      {{ $pages := .Pages }}
+      {{ $preferred := slice "Talk" "Article" "Event" "Course" }}
+      {{ $kinds := slice }}
+      {{ range $preferred }}
+        {{ if gt (len (where $pages ".Params.newskind" .)) 0 }}
+          {{ $kinds = $kinds | append . }}
+        {{ end }}
+      {{ end }}
+      {{ range $pages }}
+        {{ with .Params.newskind }}
+          {{ if not (in $kinds .) }}
+            {{ $kinds = $kinds | append . }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+      {{ if gt (len $kinds) 1 }}
+        <div class="filter-bar" role="group" aria-label="Filter news by type">
+          <button class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true">
+            All <span class="filter-count">{{ len $pages }}</span>
+          </button>
+          {{ range $kinds }}
+            {{ $count := len (where $pages ".Params.newskind" .) }}
+            <button class="filter-pill" type="button" data-filter="{{ . | urlize }}" aria-pressed="false">
+              {{ . | pluralize }} <span class="filter-count">{{ $count }}</span>
+            </button>
+          {{ end }}
+        </div>
+      {{ end }}
+      <div class="card-grid" id="news-grid">
+        {{ range $pages }}{{ partial "card.html" . }}{{ end }}
+      </div>
+      <script>
+        (() => {
+          const pills = Array.from(document.querySelectorAll(".filter-pill"));
+          const cards = Array.from(document.querySelectorAll("#news-grid .card"));
+          if (!pills.length || !cards.length) return;
+          const valid = new Set(pills.map((p) => p.dataset.filter));
+          const normalize = (raw) => {
+            const key = (raw || "").replace(/^#/, "").trim().toLowerCase();
+            if (valid.has(key)) return key;
+            if (key.endsWith("s") && valid.has(key.slice(0, -1))) return key.slice(0, -1);
+            return "all";
+          };
+          const applyFilter = (kind, syncHash) => {
+            const active = normalize(kind);
+            pills.forEach((pill) => {
+              const isMatch = pill.dataset.filter === active;
+              pill.classList.toggle("is-active", isMatch);
+              pill.setAttribute("aria-pressed", String(isMatch));
+            });
+            cards.forEach((card) => {
+              card.hidden = active !== "all" && card.dataset.kind !== active;
+            });
+            if (syncHash) {
+              const target = active === "all" ? window.location.pathname + window.location.search : `#${active}`;
+              history.replaceState(null, "", target);
+            }
+          };
+          pills.forEach((pill) => {
+            pill.addEventListener("click", () => applyFilter(pill.dataset.filter, true));
+          });
+          window.addEventListener("hashchange", () => applyFilter(window.location.hash, false));
+          if (window.location.hash) applyFilter(window.location.hash, false);
+        })();
+      </script>
     {{ else }}
       <div class="card-grid">
         {{ range .Pages }}{{ partial "card.html" . }}{{ end }}

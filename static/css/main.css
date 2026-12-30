@@ -228,6 +228,43 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; }
 .section .person h2, .person h3 { font-size: 1.17rem; font-weight: 600; }
 .card h3 { font-size: 1.35rem; }
 .card a, .person a { text-decoration: none; }
+.card[hidden] { display: none; }
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--navy);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.filter-pill:hover, .filter-pill:focus-visible {
+  background: var(--sand);
+  border-color: var(--navy);
+}
+.filter-pill.is-active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: white;
+}
+.filter-count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.75;
+}
+.filter-pill.is-active .filter-count { opacity: 0.9; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0 0 1rem; padding: 0; }
 .card .tags { margin-bottom: 0; }
 .tags a {
