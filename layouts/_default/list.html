@@ -46,7 +46,7 @@
       </div>
     {{ else if eq .Section "news" }}
       {{ $pages := .Pages }}
-      {{ $preferred := slice "Talk" "Article" "Event" "Course" }}
+      {{ $preferred := slice "Talk" "Article" "Software" "Event" "Course" }}
       {{ $kinds := slice }}
       {{ range $preferred }}
         {{ if gt (len (where $pages ".Params.newskind" .)) 0 }}
@@ -68,7 +68,7 @@
           {{ range $kinds }}
             {{ $count := len (where $pages ".Params.newskind" .) }}
             <button class="filter-pill" type="button" data-filter="{{ . | urlize }}" aria-pressed="false">
-              {{ . | pluralize }} <span class="filter-count">{{ $count }}</span>
+              {{ if eq . "Software" }}Software{{ else }}{{ . | pluralize }}{{ end }} <span class="filter-count">{{ $count }}</span>
             </button>
           {{ end }}
         </div>

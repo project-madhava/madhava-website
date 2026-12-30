@@ -47,6 +47,7 @@
     {{ end }}
     <p class="back-links">
       {{ with .Params.courseURL }}<a class="button" href="{{ . }}">Open the course</a>{{ end }}
+      {{ with .Params.repoURL }}<a class="button" href="{{ . }}" target="_blank" rel="noopener noreferrer">View on GitHub</a>{{ end }}
       {{ with .Params.videoURL }}<a class="button" href="{{ . }}" target="_blank" rel="noopener noreferrer">Watch the video</a>{{ end }}
       {{ with .Params.externalURL }}<a class="button" href="{{ . }}">Open the link</a>{{ end }}
       {{ with .Params.poster }}<a class="button" href="{{ . | relURL }}">Open the poster</a>{{ end }}
